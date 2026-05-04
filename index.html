@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Balsam Menu | مینیوی بەلسەم</title>
+    <link rel="icon" type="image/png" href="balsam_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="language-modal" class="modal-overlay">
+      <div class="modal-content">
+        <img src="balsam_logo.png" alt="Balsam Logo" class="site-logo-modal" />
+        <p>
+          تکایە زمانێک هەڵبژێرە<br />
+          يرجى اختيار اللغة<br />
+          Please select a language
+        </p>
+        <div class="modal-buttons">
+          <button class="lang-btn" onclick="startApp('ku')">کوردی</button>
+          <button class="lang-btn" onclick="startApp('ar')">العربية</button>
+          <button class="lang-btn" onclick="startApp('en')">English</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="main-content" style="display: none" class="container">
+      <header class="main-header">
+        <img src="balsam_logo.png" alt="Balsam Logo" class="site-logo-header" />
+        <h2 id="restaurant-title" class="restaurant-title">چێشتخانەی بەلسەم</h2>
+        <div class="top-lang-switcher" dir="rtl">
+          <span lang="ku" dir="rtl" onclick="changeLanguage('ku')">کوردی</span>
+          <span lang="ar" dir="rtl" onclick="changeLanguage('ar')"
+            >العربية</span
+          >
+          <span lang="en" dir="ltr" onclick="changeLanguage('en')"
+            >English</span
+          >
+        </div>
+      </header>
+
+      <div class="search-container">
+        <input
+          type="text"
+          id="search-input"
+          onkeyup="searchMenu()"
+          dir="auto"
+          placeholder="گەڕان بۆ خارنێ..."
+        />
+      </div>
+
+      <div id="menu-container"></div>
+
+      <div class="contact-address-card" dir="rtl">
+        <div class="contact-part">
+          <h3 class="ca-title" id="contact-title">پەیوەندی</h3>
+          <div class="ca-text phone-container">
+            <a
+              href="https://wa.me/9647513999313"
+              target="_blank"
+              class="whatsapp-link"
+            >
+              <span dir="ltr">0751 399 9313</span> 📞
+            </a>
+          </div>
+          <p class="ca-text" id="work-hours">
+            🕒 کاتەکانی کارکردن: ٢٤ کاتژمێر کراوەیە
+          </p>
+          <p class="ca-text status-green" id="open-status">
+            🟢 لە ئێستادا چێشتخانەکە کراوەیە
+          </p>
+        </div>
+
+        <div class="address-part">
+          <h3 class="ca-title" id="address-title">ناونیشان</h3>
+          <p class="ca-text" id="address-text">
+            📍 هەولێر - شەقامی ٤٠ مەتری (گوڵان) - پشت ژووری بازرگانی
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="food-modal" class="food-modal-overlay" style="display: none">
+      <div class="food-modal-content">
+        <button class="close-modal-btn" onclick="closeFoodModal()">
+          &times;
+        </button>
+        <img id="modal-food-image" src="" alt="Food" />
+        <h3 id="modal-food-name"></h3>
+        <p id="modal-food-price"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
